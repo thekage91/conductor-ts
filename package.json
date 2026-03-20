@@ -1,0 +1,28 @@
+{
+  "name": "conductor-ts",
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc && cd dashboard && npm run build",
+    "dashboard:dev": "cd dashboard && npm run dev",
+    "start": "node dist/index.js",
+    "test": "node --import tsx/esm --test src/test/workflow-loader.test.ts src/test/config.test.ts src/test/workspace-manager.test.ts src/test/linear-client.test.ts src/test/orchestrator-helpers.test.ts",
+    "test:coverage": "node --import tsx/esm --experimental-test-coverage --test src/test/workflow-loader.test.ts src/test/config.test.ts src/test/workspace-manager.test.ts src/test/linear-client.test.ts src/test/orchestrator-helpers.test.ts"
+  },
+  "dependencies": {
+    "fastify": "^4.28.0",
+    "@fastify/static": "^7.0.0",
+    "@fastify/cors": "^9.0.0",
+    "liquidjs": "^10.0.0",
+    "chokidar": "^3.6.0",
+    "js-yaml": "^4.1.0",
+    "pino": "^9.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/js-yaml": "^4.0.9",
+    "typescript": "^5.5.0",
+    "tsx": "^4.16.0"
+  }
+}
